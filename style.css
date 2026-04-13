@@ -1,0 +1,145 @@
+/* Custom Styles for Portfolio */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.7;
+    scroll-behavior: smooth;
+}
+
+body.light {
+    background: linear-gradient(to bottom right, #f8fafc, #e2e8f0);
+    color: #1e293b;
+}
+
+body.light #hero {
+    background: linear-gradient(to bottom right, #f1f5f9, #e2e8f0);
+}
+
+body.light .bg-white\\/10 {
+    background: rgba(255, 255, 255, 0.7) !important;
+}
+
+body.light .border-white\\/20 {
+    border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+    animation: fadeIn 1s ease-out forwards;
+}
+
+.animate-fade-in-up {
+    opacity: 0;
+    animation: fadeInUp 1s ease-out forwards;
+}
+
+.animate-fade-in-up.delay-100 { animation-delay: 0.1s; }
+.animate-fade-in-up.delay-200 { animation-delay: 0.2s; }
+
+#hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.3) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 1;
+    animation: rotate 20s linear infinite;
+}
+
+@keyframes rotate {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(180deg); }
+}
+
+/* Parallax Effect */
+#hero {
+    background-attachment: fixed;
+}
+
+/* Glassmorphism */
+.backdrop-blur-md {
+    backdrop-filter: blur(12px);
+}
+
+/* Hover Effects */
+.group:hover .group-hover\\:scale-110 {
+    transform: scale(1.1);
+}
+
+.shadow-xl {
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+.hover\\:shadow-2xl:hover {
+    box-shadow: 0 35px 60px -12px rgba(0, 0, 0, 0.3);
+}
+
+.hover:shadow-2xl:hover {
+    box-shadow: 0 35px 60px -12px rgba(0, 0, 0, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .text-6xl { font-size: 3rem !important; }
+    .text-5xl { font-size: 2.5rem !important; }
+    #hero::before { background-size: 200% 200%; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #ef4444, #3b82f6);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(to bottom, #dc2626, #2563eb);
+}
+
+/* Theme Toggle Icon Change */
+body.light #theme-toggle i.fa-moon {
+    display: none;
+}
+
+#theme-toggle i.fa-sun {
+    display: none;
+}
+
+body.light #theme-toggle i.fa-sun {
+    display: inline-block;
+}
+
+body.light #theme-toggle i.fa-moon {
+    display: none;
+}
+
+#theme-toggle i.fa-sun {
+    display: none;
+}
